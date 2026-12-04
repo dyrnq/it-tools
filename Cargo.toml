@@ -91,7 +91,9 @@ bcrypt-pbkdf = "0.11"
 # 0.46 起才有 `LoadOptions::max_decompressed_size` —— PDF 签名检查器靠它挡住解压炸弹
 # （对象流 / xref 流是加载时急切解压的，几十 KB 的文件能撑爆内存）。
 # 0.47 把这个字段的默认值从「不限」改成了 256 MiB，我们显式传 16 MiB，不受影响。
-lopdf = "0.47.0"
+# 0.48 唯一的破坏性改动是 `Object::Real` 从 f32 换成 f64（实数不再掉精度），
+# 本项目没有用到 Real，也不受影响。
+lopdf = "0.48"
 x509-certificate = "0.25.0"
 # `verify` 特性给出 `X509Certificate::verify_signature` —— 自签证书的签名
 # 到底能不能验过，只有真验一遍才知道（x509-certificate-generator 的单测靠它）。
